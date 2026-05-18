@@ -189,10 +189,13 @@ npm install
 
 ## 3. Configure MySQL Database
 
-Create:
+Create a MySQL database manually using MySQL CLI or MySQL Workbench.
+
+Then create:
+
 - `orders` table
 - `order_events` table
-- MySQL triggers
+- required MySQL triggers
 
 Update database credentials inside:
 
@@ -238,3 +241,35 @@ in browser.
 # Author
 
 Atulit Singh Chandrawat
+
+
+# MySQL Setup Queries
+
+## Create orders Table
+
+```sql
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(255),
+    product_name VARCHAR(255),
+    status VARCHAR(50),
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## Create order_events Table
+
+```sql
+CREATE TABLE order_events (
+    event_id INT AUTO_INCREMENT PRIMARY KEY,
+    operation_type VARCHAR(20),
+    order_id INT,
+    customer_name VARCHAR(255),
+    product_name VARCHAR(255),
+    status VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
